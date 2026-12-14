@@ -15,6 +15,28 @@
 """
 Test cases for Product Model
 
+
+    def test_list_all_products(self):
+        """It should List all Products in the database"""
+        products = Product.all()
+        self.assertEqual(products, [])
+
+        # Create two products
+        product1 = ProductFactory()
+        product1.create()
+
+        product2 = ProductFactory()
+        product2.create()
+
+        # Retrieve all products
+        products = Product.all()
+
+        # Verify that both products are returned
+        self.assertEqual(len(products), 2)
+        self.assertIn(product1, products)
+        self.assertIn(product2, products)
+
+
 Test cases can be run with:
     nosetests
     coverage report -m
